@@ -51,3 +51,5 @@ private void init(ThreadGroup g, Runnable target, String name,
 1、在创建InheritableThreadLocal对象的时候赋值给线程的t.inheritableThreadLocals变量
 2、在创建新线程的时候会check父线程中t.inheritableThreadLocals变量是否为null，如果不为null则copy一份ThradLocalMap到子线程的t.inheritableThreadLocals成员变量中去
 3、因为复写了getMap(Thread)和CreateMap()方法,所以get值得时候，就可以在getMap(t)的时候就会从t.inheritableThreadLocals中拿到map对象，从而实现了可以拿到父线程ThreadLocal中的值
+
+文章参考：https://blog.csdn.net/a837199685/article/details/52712547
